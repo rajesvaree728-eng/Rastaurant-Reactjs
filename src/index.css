@@ -1,0 +1,1467 @@
+/* Import matching bold condensed display font + clean body font */
+@import url('https://googleapis.com');
+
+:root {
+  --bg-cream: #fcf3d9;
+  --espresso: #432010;
+  --espresso-light: #6b4432;
+  --accent-yellow: #f9d858;
+  --white: #ffffff;
+  --font-display: 'Anton', 'Bebas Neue', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--espresso);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  max-width: 1280px;
+  margin: 20px auto 0;
+  padding: 16px 36px;
+  background-color: var(--white);
+  border-radius: 14px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(67, 32, 16, 0.04);
+  position: relative;
+  z-index: 100;
+}
+
+/* Center the Logo just like "ROAST & RITUAL" in the design */
+.logo {
+  grid-column: 2;
+  text-align: center;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 0.95;
+  color: var(--espresso);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transform: rotate(-3deg);
+}
+
+.logo span {
+  display: block;
+  font-size: 1.15rem;
+}
+
+/* Distribute links across left and right sides */
+.nav-links {
+  grid-column: 1 / 4;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  pointer-events: none; /* Allows clicking the centered logo */
+}
+
+.nav-links a {
+  pointer-events: auto;
+  text-decoration: none;
+  color: var(--espresso);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-right: 28px;
+  transition: opacity 0.2s ease;
+}
+
+.nav-links a:hover {
+  opacity: 0.7;
+}
+
+/* Push the 4th & 5th links ("CONTACT", "PAGES") to the right side */
+.nav-links a:nth-child(4) {
+  margin-left: auto;
+}
+
+.nav-links a:nth-child(5) {
+  margin-right: 110px; /* Leaves room for the Book button on the far right */
+}
+
+/* Far-right action button */
+.nav-button {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  text-decoration: none;
+  color: var(--espresso);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+  z-index: 2;
+}
+
+.nav-button:hover {
+  background-color: var(--bg-cream);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--espresso);
+  cursor: pointer;
+}
+
+/* ================= HERO SECTION ================= */
+.hero {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 36px 80px;
+  min-height: calc(100vh - 100px);
+  display: grid;
+  grid-template-columns: 320px 1fr 300px;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  position: relative;
+}
+
+/* Subtle decorative checkered accent top-right like the reference image */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 65px;
+  right: 45px;
+  width: 160px;
+  height: 64px;
+  background-image: 
+    linear-gradient(45deg, #fce89c 25%, transparent 25%), 
+    linear-gradient(-45deg, #fce89c 25%, transparent 25%), 
+    linear-gradient(45deg, transparent 75%, #fce89c 75%), 
+    linear-gradient(-45deg, transparent 75%, #fce89c 75%);
+  background-size: 40px 40px;
+  background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Flatten .hero-content on desktop so its children snap into the 3-column grid */
+.hero-content {
+  display: contents;
+}
+
+/* Optional: Hide subtitle to match the clean poster headline in the image */
+.hero-content .subtitle {
+  display: none;
+}
+
+/* Giant Stacked Headline (Top Left, overlapping behind the drinks) */
+.hero-content h1 {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 7.8vw, 7.2rem);
+  line-height: 0.94;
+  letter-spacing: 1px;
+  color: var(--espresso);
+  text-transform: uppercase;
+  z-index: 1;
+  margin-top: 10px;
+}
+
+/* Center Coffee Image (Overlaps headline & sits center-stage) */
+.hero-image {
+    position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1; /* Lower number = stays in the back */
+  pointer-events: none;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+
+}
+
+/* Left-Bottom Paragraph */
+.hero-content h1,
+.hero-content > p:not(.subtitle),
+.primary-button,
+.hero-rating {
+  position: relative;
+  z-index: 2; /* Higher number = sits on top of the image */
+}
+
+.hero-content > p:not(.subtitle) {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--espresso-light);
+  max-width: 270px;
+  margin-bottom: 28px;
+  z-index: 3;
+}
+
+/* Left-Bottom Yellow Pill CTA Button with solid brown drop shadow */
+.primary-button {
+  grid-column: 1;
+  grid-row: 3;
+  justify-self: start;
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--accent-yellow);
+  color: var(--espresso);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1.5px solid var(--espresso);
+  box-shadow: 0 4px 0 var(--espresso);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  z-index: 3;
+}
+
+.primary-button:hover {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--espresso);
+}
+
+/* Right-Side Stats Grid ("22+ Flavours | 12K+ Customer | 75+ Products") */
+.hero-rating {
+  grid-column: 3;
+  grid-row: 2 / 4;
+  align-self: center;
+  justify-self: end;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  grid-template-rows: auto auto;
+  column-gap: 24px;
+  row-gap: 4px;
+  z-index: 3;
+  margin-top: 40px;
+}
+
+/* Place the 3 numbers on row 1 and the 3 labels directly beneath on row 2 */
+.hero-rating span:nth-of-type(1) { grid-column: 1; grid-row: 1; }
+.hero-rating p:nth-of-type(1)    { grid-column: 1; grid-row: 2; }
+
+.hero-rating span:nth-of-type(2) { grid-column: 2; grid-row: 1; }
+.hero-rating p:nth-of-type(2)    { grid-column: 2; grid-row: 2; }
+
+.hero-rating span:nth-of-type(3) { grid-column: 3; grid-row: 1; }
+.hero-rating p:nth-of-type(3)    { grid-column: 3; grid-row: 2; }
+
+.hero-rating span {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  line-height: 1;
+  color: var(--espresso);
+}
+
+.hero-rating p {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--espresso-light);
+}
+
+/* ================= RESPONSIVE (TABLET & MOBILE) ================= */
+@media (max-width: 1024px) {
+  .navbar {
+    margin: 12px 16px 0;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .logo {
+    order: 1;
+    text-align: left;
+    transform: none;
+  }
+
+  .nav-button {
+    order: 2;
+    margin-left: auto;
+    margin-right: 12px;
+  }
+
+  .menu-toggle {
+    display: block;
+    order: 3;
+  }
+
+  .nav-links {
+    display: none;
+    pointer-events: auto;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    background: var(--white);
+    flex-direction: column;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(67, 32, 16, 0.1);
+    gap: 16px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a,
+  .nav-links a:nth-child(4),
+  .nav-links a:nth-child(5) {
+    margin: 0;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 32px 20px 60px;
+    gap: 24px;
+  }
+
+  .hero::after {
+    display: none;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-content h1 {
+    font-size: 3.6rem;
+  }
+
+  .hero-content > p:not(.subtitle) {
+    max-width: 420px;
+    margin-bottom: 16px;
+  }
+
+  .hero-image {
+    order: -1;
+    max-width: 340px;
+  }
+
+  .hero-rating {
+    margin-top: 20px;
+    column-gap: 32px;
+  }
+}
+
+/* SERCVICE SECTION*/
+/* ================= SERVICES SECTION ================= */
+.services {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 48px;
+  background-color: var(--bg-cream, #fcf3d9);
+}
+
+.services h2 {
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: 1px;
+  color: var(--espresso, #432010);
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+/* Responsive Grid */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+/* Individual Card Styling (Matches your floating white navbar & retro shadow) */
+.service-card {
+  background-color: var(--white, #ffffff);
+  border: 1.5px solid var(--espresso, #432010);
+  border-radius: 18px;
+  padding: 32px 28px;
+  box-shadow: 0 5px 0 var(--espresso, #432010);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 0 var(--espresso, #432010);
+}
+
+/* Yellow Pill Badge for the Icon */
+.service-card span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  font-size: 1.6rem;
+  background-color: var(--accent-yellow, #f9d858);
+  color: var(--espresso, #432010);
+  border: 1.5px solid var(--espresso, #432010);
+  border-radius: 14px;
+  box-shadow: 0 3px 0 var(--espresso, #432010);
+  margin-bottom: 20px;
+}
+
+.service-card h3 {
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: 1.55rem;
+  letter-spacing: 0.5px;
+  color: var(--espresso, #432010);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--espresso-light, #5c3826);
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .services {
+    padding: 60px 20px;
+  }
+
+  .services h2 {
+    margin-bottom: 32px;
+  }
+
+  .services-grid {
+    gap: 20px;
+  }
+
+  .service-card {
+    padding: 24px 20px;
+  }
+}
+
+/*gallery */
+/* ================= GALLERY SECTION ================= */
+
+/* Style the banner image right above the gallery section */
+img[src="/images/gallery-bg.jpg"] {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  border-top: 2px solid var(--espresso, #432010);
+  border-bottom: 2px solid var(--espresso, #432010);
+}
+
+.gallery {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 48px;
+  background-color: var(--bg-cream, #fcf3d9);
+}
+
+/* Section Heading */
+.gallery .section-heading {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.gallery .section-heading .subtitle {
+  display: inline-block;
+  background-color: var(--accent-yellow, #f9d858);
+  color: var(--espresso, #432010);
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--espresso, #432010);
+  margin-bottom: 12px;
+}
+
+.gallery .section-heading h2 {
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: 1px;
+  color: var(--espresso, #432010);
+  text-transform: uppercase;
+}
+
+/* 4-Column Product Card Grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px;
+}
+
+/* Individual Coffee Card */
+.gallery-card {
+  background-color: var(--white, #ffffff);
+  border: 1.5px solid var(--espresso, #432010);
+  border-radius: 18px;
+  padding: 18px 18px 24px;
+  box-shadow: 0 5px 0 var(--espresso, #432010);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 9px 0 var(--espresso, #432010);
+}
+
+/* Coffee Cup Image */
+.gallery-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1.5px solid var(--espresso, #432010);
+  margin-bottom: 18px;
+  background-color: var(--bg-cream, #fcf3d9);
+}
+
+/* Flavor Title */
+.gallery-card h3 {
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: 1.45rem;
+  letter-spacing: 0.5px;
+  color: var(--espresso, #432010);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* Short Description */
+.gallery-card p {
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--espresso-light, #5c3826);
+  margin-bottom: 20px;
+  flex-grow: 1; /* Keeps all ADD TO CART buttons aligned at the bottom */
+}
+
+/* Yellow Pill ADD TO CART Button (Matches Hero CTA) */
+.gallery-card button {
+  width: 100%;
+  background-color: var(--accent-yellow, #f9d858);
+  color: var(--espresso, #432010);
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: 1rem;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--espresso, #432010);
+  box-shadow: 0 3px 0 var(--espresso, #432010);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.gallery-card button:hover {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--espresso, #432010);
+  background-color: #f6ce36;
+}
+
+.gallery-card button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  img[src="/images/gallery-bg.jpg"] {
+    height: 180px;
+  }
+
+  .gallery {
+    padding: 60px 20px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .gallery-card img {
+    height: 250px;
+  }
+}
+ /* ================= GALLERY SECTION (DARK ESPRESSO THEME) ================= */
+.gallery {
+  width: 100%;
+  background-color: #4d2613; /* Rich dark espresso brown from image */
+  padding: 90px 48px 110px;
+  color: var(--espresso, #432010);
+  overflow: hidden;
+}
+
+.gallery .section-heading {
+  text-align: center;
+  margin-bottom: 110px; /* Extra space so the popped-out coffee cups fit cleanly */
+}
+
+.gallery .section-heading .subtitle {
+  display: inline-block;
+  background-color: #f9d858;
+  color: #432010;
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.gallery .section-heading h2 {
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: 1px;
+  color: #fcf3d9;
+  text-transform: uppercase;
+}
+
+/* 4-Column Asymmetric Grid (Featured 2nd card is wider) */
+.gallery-grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Standard Cream Card with Trapezoid Shape */
+.gallery-card {
+  position: relative;
+  background-color: #fcf3d9;
+  border-radius: 20px;
+  padding: 130px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 30px;
+  z-index: 1;
+  transition: transform 0.25s ease;
+}
+
+/* Subtle inward trapezoid taper on the card body */
+.gallery-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: inherit;
+  border-radius: 22px;
+  clip-path: polygon(0% 0%, 100% 0%, 95% 100%, 5% 100%);
+  z-index: -1;
+}
+
+.gallery-card:hover {
+  transform: translateY(-6px);
+}
+
+/* Featured Yellow Card (Caramel Flavour) 
+.gallery-card.featured {
+  background-color: #f9d858;
+  margin-top: 0;
+  padding: 175px 28px 34px;
+}
+
+/* Pop-out Coffee Cup Images overlapping the top edge */
+.gallery-card img {
+  position: absolute;
+  top: -85px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 175px;
+  height: 220px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.25));
+  z-index: 2;
+}
+/*
+.gallery-card.featured img {
+  top: -115px;
+  width: 230px;
+  height: 290px;
+}
+
+/* Colored Price Pill ("STARTING AT $5.50") */
+.price-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 20px;
+  border-radius: 10px;
+  border: 1.5px solid #432010;
+  box-shadow: 3px 3px 0 #432010;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 3;
+}
+
+.price-badge span {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #432010;
+}
+
+.price-badge strong {
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: 1.15rem;
+  line-height: 1.1;
+  color: #432010;
+}
+/*
+.gallery-card.featured .price-badge strong {
+  font-size: 1.45rem;
+}
+
+/* Card Title */
+.gallery-card h3 {
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: 1.45rem;
+  letter-spacing: 0.5px;
+  color: #432010;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+/*
+.gallery-card.featured h3 {
+  font-size: 1.9rem;
+}
+
+/* Ingredient Subtitle */
+.gallery-card p {
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #5c3826;
+  margin-bottom: 22px;
+}
+
+/* Featured Card S / M / L & Hot-Cold Meter */
+.featured-options {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.size-selector {
+  display: flex;
+  gap: 16px;
+}
+
+.size-selector span {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: 1.05rem;
+  color: #432010;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.size-selector span.active {
+  background-color: #f3c63f;
+  border: 1.5px solid #432010;
+}
+
+.temp-meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #432010;
+}
+
+.temp-bars {
+  display: flex;
+  gap: 4px;
+}
+
+.temp-bars i {
+  display: inline-block;
+  width: 14px;
+  height: 12px;
+  background-color: rgba(67, 32, 16, 0.25);
+  border-radius: 2px;
+}
+
+.temp-bars i.filled {
+  background-color: #432010;
+}
+
+/* Pill ADD TO CART Button */
+.gallery-card button {
+  background-color: #f9d858;
+  color: #432010;
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.6px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1.5px solid #432010;
+  box-shadow: 0 3px 0 #432010;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* White button inside the yellow featured card 
+.gallery-card.featured button {
+  background-color: #ffffff;
+  padding: 12px 28px;
+  font-size: 1rem;
+}
+
+.gallery-card button:hover {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #432010;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1080px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 110px;
+  }
+
+  .gallery-card,
+  
+  .gallery-card.featured {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery {
+    padding: 70px 20px 90px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    row-gap: 110px;
+  }
+}
+/* ================= ABOUT SECTION (MINIMAL EDITORIAL) ================= */
+.about {
+  position: relative;
+  width: 100%;
+  background-color: #ffffff; /* Clean white background matching the reference */
+  padding: 120px 48px 130px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.about-content {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Small centered top label ("ABOUT OUR DININGS") */
+.about-content .subtitle {
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--espresso, #432010);
+  margin-bottom: 18px;
+}
+
+/* Bold condensed statement */
+.about-content h2 {
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+  line-height: 1.05;
+  letter-spacing: 0.8px;
+  color: var(--espresso, #432010);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+/* Supporting paragraph styled in the same bold condensed display feel */
+.about-content > p:not(.subtitle) {
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: clamp(1.65rem, 3.2vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: 0.5px;
+  color: var(--espresso, #432010);
+  text-transform: uppercase;
+  margin-bottom: 36px;
+}
+
+/* Centered Yellow Pill CTA Button ("KNOW MORE") */
+.about-content .primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--accent-yellow, #f9d858);
+  color: var(--espresso, #432010);
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 1.5px solid var(--espresso, #432010);
+  box-shadow: 0 4px 0 var(--espresso, #432010);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.about-content .primary-button:hover {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--espresso, #432010);
+}
+
+/* Floating Bottom-Left Rounded Coffee Photo (from your existing .about-image) */
+.about-image {
+  position: absolute;
+  bottom: 65px;
+  left: 7%;
+  width: 115px;
+  height: 115px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(67, 32, 16, 0.12);
+  z-index: 1;
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Optional: If you add a second image (.about-image-top) for the top-right corner */
+.about-image-top {
+  position: absolute;
+  top: 55px;
+  right: 8%;
+  width: 115px;
+  height: 115px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(67, 32, 16, 0.12);
+  z-index: 1;
+}
+
+.about-image-top img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ================= RESPONSIVE (TABLET & MOBILE) ================= */
+@media (max-width: 900px) {
+  .about {
+    padding: 80px 24px 90px;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .about-image {
+    position: static;
+    width: 140px;
+    height: 140px;
+    order: 2;
+  }
+
+  .about-image-top {
+    display: none;
+  }
+}
+/* ================= BOOKING SECTION ================= */
+.booking {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 90px 48px 100px;
+  background-color: var(--bg-cream, #fcf3d9);
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 56px;
+  align-items: center;
+}
+
+/* Left Side Copy */
+.booking-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.booking-content .subtitle {
+  display: inline-block;
+  background-color: var(--accent-yellow, #f9d858);
+  color: var(--espresso, #432010);
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--espresso, #432010);
+  margin-bottom: 16px;
+}
+
+.booking-content h2 {
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: clamp(2.8rem, 5vw, 4.4rem);
+  line-height: 0.96;
+  letter-spacing: 1px;
+  color: var(--espresso, #432010);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.booking-content > p:not(.subtitle) {
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--espresso-light, #5c3826);
+  max-width: 420px;
+}
+
+/* Right Side Form Card (Matches Navbar & Service Cards) */
+.booking-form {
+  background-color: var(--white, #ffffff);
+  border: 1.5px solid var(--espresso, #432010);
+  border-radius: 22px;
+  padding: 38px 36px;
+  box-shadow: 0 7px 0 var(--espresso, #432010);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.booking-form h3 {
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: 1.9rem;
+  letter-spacing: 0.6px;
+  color: var(--espresso, #432010);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* Input Fields */
+.booking-form input,
+.booking-form select {
+  width: 100%;
+  padding: 14px 18px;
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--espresso, #432010);
+  background-color: var(--bg-cream, #fcf3d9);
+  border: 1.5px solid var(--espresso, #432010);
+  border-radius: 12px;
+  outline: none;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.booking-form input::placeholder {
+  color: var(--espresso-light, #5c3826);
+  opacity: 0.8;
+}
+
+.booking-form input:focus,
+.booking-form select:focus {
+  background-color: #ffffff;
+  box-shadow: 0 3px 0 var(--espresso, #432010);
+}
+
+/* Submit Pill Button */
+.booking-form .primary-button {
+  width: 100%;
+  justify-content: center;
+  margin-top: 6px;
+  padding: 14px 28px;
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: 1.1rem;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  background-color: var(--accent-yellow, #f9d858);
+  color: var(--espresso, #432010);
+  border: 1.5px solid var(--espresso, #432010);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--espresso, #432010);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.booking-form .primary-button:hover {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--espresso, #432010);
+}
+
+/* Confirmation Message */
+.success-message {
+  background-color: #e6f7e9;
+  color: #1e4620;
+  border: 1.5px solid #1e4620;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ================= RESPONSIVE (TABLET & MOBILE) ================= */
+@media (max-width: 900px) {
+  .booking {
+    grid-template-columns: 1fr;
+    padding: 70px 20px 80px;
+    gap: 36px;
+  }
+
+  .booking-content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .booking-form {
+    padding: 28px 22px;
+  }
+}
+/* ================= UNIFIED DARK ESPRESSO CONTACT + FOOTER ================= */
+.contact,
+.footer {
+  width: 100%;
+  background-color: #432010; /* Deep espresso brown matching the reference */
+  color: #fcf3d9;
+}
+
+/* Top Contact Bento Cards */
+.contact {
+  padding: 90px 48px 50px;
+}
+
+.contact-grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 96px;
+  grid-template-rows: auto auto;
+  gap: 18px;
+}
+
+.contact-card {
+  position: relative;
+  border-radius: 18px;
+  padding: 28px 32px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-3px);
+}
+
+.card-eyebrow {
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #5c3826;
+  margin-bottom: 34px;
+}
+
+/* 1. Top-Left Cream Location Card */
+.location-card {
+  grid-column: 1;
+  grid-row: 1;
+  background-color: #fcf3d9;
+  color: #432010;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.location-card span {
+  position: absolute;
+  top: 26px;
+  right: 28px;
+  font-size: 1.6rem;
+}
+
+.location-card h3 {
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: 1.65rem;
+  letter-spacing: 0.5px;
+  color: #432010;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.location-card p:not(.card-eyebrow) {
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: 1.45rem;
+  letter-spacing: 0.4px;
+  color: #432010;
+  text-transform: uppercase;
+}
+
+/* 2. Top-Right Vertical Periwinkle "SAY HELLO" Pill */
+.hello-card {
+  grid-column: 2;
+  grid-row: 1;
+  background-color: #c9d1ff; /* Soft lavender-blue from reference */
+  color: #432010;
+  padding: 22px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.hello-card span {
+  font-size: 1.4rem;
+}
+
+.hello-card h3 {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  color: #432010;
+  text-transform: uppercase;
+  margin: auto 0;
+}
+
+.hello-card p {
+  display: none; /* Keeps the pill clean; clicking dials/opens contact */
+}
+
+/* 3. Bottom-Wide Yellow Opening Hours Banner */
+.hours-card {
+  grid-column: 1 / 3;
+  grid-row: 2;
+  background-color: #f9d858;
+  color: #432010;
+  padding: 26px 32px;
+}
+
+.hours-card .card-eyebrow {
+  margin-bottom: 18px;
+}
+
+.hours-card span {
+  position: absolute;
+  top: 50%;
+  right: 32px;
+  transform: translateY(-50%);
+  font-size: 1.8rem;
+}
+
+.hours-card h3 {
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: 1.65rem;
+  letter-spacing: 0.5px;
+  color: #432010;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.hours-card p:not(.card-eyebrow) {
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: 1.5rem;
+  letter-spacing: 0.5px;
+  color: #432010;
+  text-transform: uppercase;
+}
+
+/* ================= FOOTER SECTION ================= */
+.footer {
+  padding: 40px 48px 36px;
+}
+
+.footer-content {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(252, 243, 217, 0.14);
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Brand Logo in Footer (Matches Navbar style in cream) */
+.footer-content h2 {
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: 1.85rem;
+  line-height: 0.95;
+  color: #fcf3d9;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transform: rotate(-3deg);
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.footer-content h2 span {
+  display: block;
+  font-size: 1.35rem;
+  color: #f9d858;
+}
+
+.footer-content > div:first-child p {
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: rgba(252, 243, 217, 0.78);
+  max-width: 260px;
+}
+
+/* Footer Link Columns ("QUICK LINKS" & "FOLLOW US") */
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links h3 {
+  font-family: var(--font-display, 'Anton', sans-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.8px;
+  color: #fcf3d9;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.88rem;
+  color: rgba(252, 243, 217, 0.78);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #f9d858;
+  transform: translateX(3px);
+}
+
+/* Bottom Copyright Bar */
+.footer-bottom {
+  max-width: 1180px;
+  margin: 24px auto 0;
+  text-align: center;
+}
+
+.footer-bottom p {
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.82rem;
+  color: rgba(252, 243, 217, 0.65);
+}
+
+/* ================= RESPONSIVE (TABLET & MOBILE) ================= */
+@media (max-width: 820px) {
+  .contact {
+    padding: 60px 20px 32px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .location-card,
+  .hello-card,
+  .hours-card {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .hello-card {
+    flex-direction: row;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 24px;
+  }
+
+  .hello-card h3 {
+    writing-mode: horizontal-tb;
+    transform: none;
+    margin: 0;
+  }
+
+  .footer {
+    padding: 32px 20px 28px;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
